@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOURNey | Panitik Imuseño</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fffaf1;
+  color: #5b0808;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  width: 94%;
+  max-width: 1400px;
+  margin: 24px auto;
+  border: 5px solid #650b0b;
+  background-color: #fffaf1;
+  padding-bottom: 22px;
+}
+
+/* top bar */
+.topbar {
+  min-height: 62px;
+  background-color: #650909;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  gap: 15px;
+}
+
+.publication {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.publication img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.search-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-icon {
+  font-size: 27px;
+}
+
+.search {
+  width: 150px;
+  height: 29px;
+  background-color: #ffffff;
+  border: 2px solid #d9b36a;
+  border-radius: 20px;
+  padding: 4px 10px;
+  color: #5b0808;
+  font-size: 13px;
+}
+
+.profile {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #dddddd;
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.profile:hover {
+  border-color: #ffdf00;
+}
+
+.profile:before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #999999;
+  top: 7px;
+  left: 13px;
+}
+
+.profile:after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 12px;
+  border-radius: 14px 14px 9px 9px;
+  background-color: #999999;
+  bottom: 5px;
+  left: 7px;
+}
+
+/* hero */
+.hero {
+  min-height: 225px;
+  background: linear-gradient(110deg, #650909, #a50000, #650909);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 25px;
+  text-align: center;
+}
+
+.hero-logo {
+  width: 95px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 85px;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.hero h1 span {
+  color: #ffdf00;
+}
+
+.motto {
+  color: #ffdf00;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* navigation bar */
+nav {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  border-bottom: 9px solid #760b0b;
+  background-color: #fffaf1;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+}
+
+nav a {
+  color: #a00000;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav a:hover,
+nav a.active {
+  color: #c58b00;
+  text-decoration: underline;
+}
+
+/* home main layout */
+.content {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 18px;
+  padding: 18px 14px 28px;
+}
+
+/* slider */
+.slider {
+  height: 175px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4px 0 25px;
+}
+
+.slide {
+  height: 115px;
+  width: 18%;
+  background: linear-gradient(135deg, #780909, #a50000);
+  border: 5px solid #ffdc00;
+  margin: 0 -3px;
+  cursor: pointer;
+}
+
+.slide.side {
+  height: 125px;
+}
+
+.slide.center {
+  width: 42%;
+  height: 165px;
+  z-index: 2;
+}
+
+.dots {
+  color: #ffdf00;
+  font-size: 18px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: -25px;
+  position: relative;
+  z-index: 3;
+}
+
+.dots span {
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.dots span.active {
+  opacity: 1;
+}
+
+/* campus journalists banner */
+.section-banner {
+  background-color: #650909;
+  color: #ffdf00;
+  text-align: center;
+  padding: 7px 10px 5px;
+  margin: 16px 0 10px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+}
+
+.section-banner small {
+  display: block;
+  color: #ffffff;
+  font-size: 10px;
+  font-style: normal;
+  margin-top: 2px;
+}
+
+/* story cards */
+.stories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 22px;
+  padding: 0 12px;
+}
+
+.story {
+  cursor: pointer;
+}
+
+.story-image {
+  height: 165px;
+  width: 100%;
+  border: 5px solid #ffdc00;
+  border-radius: 32px;
+  background: linear-gradient(135deg, #760909, #a00000, #650909);
+  position: relative;
+}
+
+.story:hover .story-image {
+  opacity: 0.92;
+}
+
+.story-label {
+  position: absolute;
+  top: 18px;
+  left: -13px;
+  background-color: #ffdf00;
+  color: #5b0808;
+  border: 2px solid #fff0a0;
+  border-radius: 15px;
+  padding: 4px 8px;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.play {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  text-align: center;
+  line-height: 24px;
+  border-radius: 50%;
+  background-color: #ffdf00;
+  color: #650909;
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+.story h3 {
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 8px 8px 3px;
+  text-decoration: underline;
+}
+
+.story p {
+  font-size: 12px;
+  line-height: 1.25;
+  margin: 0 8px;
+  color: #6c2828;
+}
+
+/* sidebar */
+.sidebar {
+  border-left: 2px solid #e1b800;
+  background-color: #a60000;
+  padding: 12px;
+}
+
+.sidebar h2 {
+  display: inline-block;
+  background-color: #ffdf00;
+  color: #650909;
+  font-size: 17px;
+  padding: 4px 7px;
+  margin-bottom: 13px;
+}
+
+.top-story {
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+
+.top-image {
+  height: 190px;
+  border: 5px solid #ffdc00;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #760909, #a00000);
+  position: relative;
+}
+
+.top-story .story-label {
+  top: 15px;
+  left: -10px;
+  font-size: 12px;
+}
+
+.top-story h3 {
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: underline;
+  margin: 10px 4px 3px;
+  line-height: 1.2;
+}
+
+.top-story p {
+  color: #f7e5df;
+  font-size: 11px;
+  margin: 0 4px;
+  line-height: 1.2;
+}
+
+/* COMING SOON PAGE STYLE (for Categories, Coverage, Archives, About Us) */
+.coming-soon-page {
+  display: none;
+  padding: 70px 20px;
+  text-align: center;
+  min-height: 450px;
+}
+
+.coming-soon-box {
+  max-width: 650px;
+  margin: 0 auto;
+  border: 5px solid #ffdc00;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #650909, #a00000, #650909);
+  padding: 55px 25px;
+  color: #ffffff;
+}
+
+.coming-soon-tag {
+  display: inline-block;
+  background-color: #ffdf00;
+  color: #5b0808;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 5px 14px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+
+.coming-soon-box h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 48px;
+  color: #ffdf00;
+  margin-bottom: 12px;
+}
+
+.back-btn {
+  margin-top: 15px;
+  background-color: #ffdf00;
+  color: #5b0808;
+  border: 2px solid #fff0a0;
+  padding: 8px 18px;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background-color: #ffffff;
+}
+
+.bottom-strip {
+  height: 32px;
+  background-color: #650909;
+  margin: 20px 12px 0;
+}
+
+/* popup modal for reading a story */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(50, 4, 4, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 540px;
+  background-color: #fffaf1;
+  border: 4px solid #65090b;
+  padding: 18px;
+  color: #5b0808;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e1b800;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-tag {
+  background-color: #ffdf00;
+  color: #5b0808;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.modal-close {
+  background-color: #650909;
+  color: #ffdf00;
+  border: none;
+  padding: 4px 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.modal-body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* mobile responsive */
+@media (max-width: 760px) {
+  .page {
+    width: 98%;
+    margin: 8px auto;
+  }
+  .topbar {
+    flex-wrap: wrap;
+  }
+  .publication {
+    font-size: 16px;
+  }
+  .search {
+    width: 95px;
+  }
+  .hero {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hero h1 {
+    font-size: 55px;
+  }
+  .hero-logo {
+    height: 90px;
+  }
+  nav {
+    gap: 15px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    border-left: 0;
+    border-top: 2px solid #e1b800;
+  }
+  .coming-soon-box h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stories {
+    grid-template-columns: 1fr;
+  }
+  .slide:not(.center) {
+    display: none;
+  }
+  .slide.center {
+    width: 85%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="publication" onclick="showPage('home')">
+      <img src="IMG_15.jpg" alt="PI/IL Logo">
+      <span>PANITIK IMUSEÑO/INHS LETTERS</span>
+    </div>
+
+    <div class="tools">
+      <div class="search-area">
+        <label for="siteSearch" class="search-icon">⌕</label>
+        <input class="search" id="siteSearch" type="search" placeholder="Search stories..." onkeyup="searchStories()">
+      </div>
+      <div class="profile" onclick="openModal('READER INFO', 'PANITIK IMUSEÑO / INHS LETTERS', 'Welcome to JOURNey! Click any story card on the Home page to read the full report.')" title="Reader Info"></div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <img class="hero-logo" src="IMG_15.jpg" alt="JOURNey Logo">
+    <div>
+      <h1>JOURN<span>ey</span></h1>
+      <p class="motto">TAPAT. PATAS. MAKABULUHAN.</p>
+    </div>
+  </section>
+
+  <!-- NAVIGATION MENU -->
+  <nav id="mainNav">
+    <a id="nav-home" class="active" onclick="showPage('home')">HOME</a>
+    <a id="nav-categories" onclick="showPage('categories')">CATEGORIES</a>
+    <a id="nav-coverage" onclick="showPage('coverage')">COVERAGE</a>
+    <a id="nav-archives" onclick="showPage('archives')">ARCHIVES</a>
+    <a id="nav-about" onclick="showPage('about')">ABOUT US</a>
+  </nav>
+
+  <!-- 1. HOME PAGE (Original Layout Preserved) -->
+  <main class="content" id="homePage">
+    <section class="main">
+
+      <!-- Slider -->
+      <div class="slider" id="featuredSlider">
+        <div class="slide" onclick="selectSlide(0)"></div>
+        <div class="slide side" onclick="selectSlide(1)"></div>
+        <div class="slide center" onclick="selectSlide(2)"></div>
+        <div class="slide side" onclick="selectSlide(3)"></div>
+        <div class="slide" onclick="selectSlide(4)"></div>
+      </div>
+
+      <div class="dots" id="sliderDots">
+        <span onclick="selectSlide(0)">&bull;</span>
+        <span onclick="selectSlide(1)">&bull;</span>
+        <span class="active" onclick="selectSlide(2)">&bull;</span>
+        <span onclick="selectSlide(3)">&bull;</span>
+        <span onclick="selectSlide(4)">&bull;</span>
+      </div>
+
+      <!-- Campus Journalists Section -->
+      <div class="section-banner">
+        CAMPUS JOURNALISTS
+        <small>PANITIK IMUSEÑO/INHS LETTERS</small>
+      </div>
+
+      <div class="stories">
+        <article class="story" onclick="openModal('PAGPAPATAS SA OPORTUNIDAD', 'TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch', 'Kinumpirma ng isang EPS-EPP TLE/TVL Education Program Supervisor na maraming mag-aaral ang natutulungan ng mas pinabuting programa ng TESDA upang maiwasan ang job mismatch at mabigyan ng patas na oportunidad sa kasanayan at hanapbuhay.')">
+          <div class="story-image">
+            <span class="story-label">
+              PAGPAPATAS SA OPORTUNIDAD
+              <span class="play">&#9654;</span>
+            </span>
+          </div>
+          <h3>TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch</h3>
+          <p>Kinumpirma ng isang EPS-EPP TLE/TVL Education Program Supervisor na maraming mag-aaral...</p>
+        </article>
+
+        <article class="story" onclick="openModal('PAGPAPATAS SA OPORTUNIDAD', 'TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch', 'Binigyang-diin sa ulat ng Panitik Imuseño na ang pagpapalakas sa ugnayan ng paaralan at TESDA ay naglalayong itugma ang kakayahan ng mga mag-aaral sa aktwal na pangangailangan ng sektor ng paggawa.')">
+          <div class="story-image">
+            <span class="story-label">
+              PAGPAPATAS SA OPORTUNIDAD
+              <span class="play">&#9654;</span>
+            </span>
+          </div>
+          <h3>TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch</h3>
+          <p>Kinumpirma ng isang EPS-EPP TLE/TVL Education Program Supervisor na maraming mag-aaral...</p>
+        </article>
+
+        <article class="story" onclick="openModal('PAGPAPATAS SA OPORTUNIDAD', 'TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch', 'Ayon sa tagapamahala ng TLE/TVL, ang mga pagsasanay at sertipikasyon ay patuloy na inaangkop upang ang bawat mag-aaral ay may matibay na pundasyon bago pumasok sa trabaho.')">
+          <div class="story-image">
+            <span class="story-label">
+              PAGPAPATAS SA OPORTUNIDAD
+              <span class="play">&#9654;</span>
+            </span>
+          </div>
+          <h3>TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch</h3>
+          <p>Kinumpirma ng isang EPS-EPP TLE/TVL Education Program Supervisor na maraming mag-aaral...</p>
+        </article>
+
+        <article class="story" onclick="openModal('PAGPAPATAS SA OPORTUNIDAD', 'TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch', 'Pinagtitibay ng programa ang praktikal na kaalaman at disiplina sa bawat aralin upang masigurong handa ang kabataan sa mga oportunidad sa loob at labas ng bansa.')">
+          <div class="story-image">
+            <span class="story-label">
+              PAGPAPATAS SA OPORTUNIDAD
+              <span class="play">&#9654;</span>
+            </span>
+          </div>
+          <h3>TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch</h3>
+          <p>Kinumpirma ng isang EPS-EPP TLE/TVL Education Program Supervisor na maraming mag-aaral...</p>
+        </article>
+      </div>
+
+    </section>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar">
+      <h2>TOP STORIES</h2>
+
+      <article class="top-story" onclick="openModal('COMEBACK WIN', 'TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch', 'Tampok sa Top Stories ng JOURNey ang pagpapatibay ng mga programang pang-kasanayan at ang determinasyon ng mga mag-aaral na makamit ang makabuluhang pag-angat.')">
+        <div class="top-image">
+          <span class="story-label">
+            COMEBACK WIN
+            <span class="play">&#9654;</span>
+          </span>
+        </div>
+        <h3>TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch</h3>
+        <p>Kinumpirma ng isang EPS-EPP TLE/TVL Education Program Supervisor na maraming mag-aaral...</p>
+      </article>
+
+      <article class="top-story" onclick="openModal('COMEBACK WIN', 'TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch', 'Patuloy na sinusubaybayan ng INHS Letters ang mga hakbang upang masiguro na ang bawat mag-aaral ay may malinaw na direksyon at pagkakataon sa pagtatapos.')">
+        <div class="top-image">
+          <span class="story-label">
+            COMEBACK WIN
+            <span class="play">&#9654;</span>
+          </span>
+        </div>
+        <h3>TLE/TVL Supervisor, nilinaw na pinapabuti ang TESDA upang matugunan ang job mismatch</h3>
+        <p>Kinumpirma ng isang EPS-EPP TLE/TVL Education Program Supervisor na maraming mag-aaral...</p>
+      </article>
+    </aside>
+  </main>
+
+  <!-- 2. CATEGORIES PAGE (Blank Layout - Coming Soon) -->
+  <section class="coming-soon-page" id="categoriesPage">
+    <div class="coming-soon-box">
+      <span class="coming-soon-tag">CATEGORIES</span>
+      <h2>COMING SOON</h2>
+      <button class="back-btn" onclick="showPage('home')">BACK TO HOME</button>
+    </div>
+  </section>
+
+  <!-- 3. COVERAGE PAGE (Blank Layout - Coming Soon) -->
+  <section class="coming-soon-page" id="coveragePage">
+    <div class="coming-soon-box">
+      <span class="coming-soon-tag">COVERAGE</span>
+      <h2>COMING SOON</h2>
+      <button class="back-btn" onclick="showPage('home')">BACK TO HOME</button>
+    </div>
+  </section>
+
+  <!-- 4. ARCHIVES PAGE (Blank Layout - Coming Soon) -->
+  <section class="coming-soon-page" id="archivesPage">
+    <div class="coming-soon-box">
+      <span class="coming-soon-tag">ARCHIVES</span>
+      <h2>COMING SOON</h2>
+      <button class="back-btn" onclick="showPage('home')">BACK TO HOME</button>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT US PAGE (Blank Layout - Coming Soon) -->
+  <section class="coming-soon-page" id="aboutPage">
+    <div class="coming-soon-box">
+      <span class="coming-soon-tag">ABOUT US</span>
+      <h2>COMING SOON</h2>
+      <button class="back-btn" onclick="showPage('home')">BACK TO HOME</button>
+    </div>
+  </section>
+
+  <!-- BOTTOM MAROON BAR -->
+  <div class="bottom-strip"></div>
+
+</div>
+
+<!-- STORY POPUP MODAL -->
+<div class="modal-overlay" id="storyModal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-tag" id="modalTag">STORY</span>
+      <button class="modal-close" onclick="closeModal()">X</button>
+    </div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// Switch between Home, Categories, Coverage, Archives, and About Us
+function showPage(pageName) {
+  // Hide all pages first
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("categoriesPage").style.display = "none";
+  document.getElementById("coveragePage").style.display = "none";
+  document.getElementById("archivesPage").style.display = "none";
+  document.getElementById("aboutPage").style.display = "none";
+
+  // Remove active underline from all nav links
+  document.getElementById("nav-home").className = "";
+  document.getElementById("nav-categories").className = "";
+  document.getElementById("nav-coverage").className = "";
+  document.getElementById("nav-archives").className = "";
+  document.getElementById("nav-about").className = "";
+
+  // Show only the selected page and highlight its nav link
+  if (pageName === "home") {
+    document.getElementById("homePage").style.display = "grid";
+    document.getElementById("nav-home").className = "active";
+  } else if (pageName === "categories") {
+    document.getElementById("categoriesPage").style.display = "block";
+    document.getElementById("nav-categories").className = "active";
+  } else if (pageName === "coverage") {
+    document.getElementById("coveragePage").style.display = "block";
+    document.getElementById("nav-coverage").className = "active";
+  } else if (pageName === "archives") {
+    document.getElementById("archivesPage").style.display = "block";
+    document.getElementById("nav-archives").className = "active";
+  } else if (pageName === "about") {
+    document.getElementById("aboutPage").style.display = "block";
+    document.getElementById("nav-about").className = "active";
+  }
+}
+
+// Search bar filter on the Home page
+function searchStories() {
+  var input = document.getElementById("siteSearch").value.toLowerCase();
+  var cards = document.querySelectorAll(".story, .top-story");
+
+  showPage("home");
+
+  for (var i = 0; i < cards.length; i++) {
+    var text = cards[i].innerText.toLowerCase();
+    if (text.includes(input)) {
+      cards[i].style.display = "block";
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+}
+
+// Slider switching
+function selectSlide(index) {
+  var slides = document.querySelectorAll("#featuredSlider .slide");
+  var dots = document.querySelectorAll("#sliderDots span");
+
+  for (var i = 0; i < slides.length; i++) {
+    slides[i].className = "slide";
+    dots[i].className = "";
+
+    if (i === index) {
+      slides[i].className = "slide center";
+      dots[i].className = "active";
+    } else if (i === index - 1 || i === index + 1) {
+      slides[i].className = "slide side";
+    }
+  }
+}
+
+// Open and close story popup
+function openModal(tag, title, body) {
+  document.getElementById("modalTag").innerText = tag;
+  document.getElementById("modalTitle").innerText = title;
+  document.getElementById("modalBody").innerText = body;
+  document.getElementById("storyModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("storyModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
